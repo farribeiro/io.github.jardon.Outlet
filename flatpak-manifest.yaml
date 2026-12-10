@@ -62,6 +62,39 @@ modules:
       - install -Dm644 dist/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 dist/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
     modules:
+      - name: libfyaml
+        buildsystem: cmake-ninja
+        config-opts:
+          - -DBUILD_SHARED_LIBS=ON
+          - -DENABLE_PORTABLE_TARGET=OFF
+          - -DENABLE_STATIC_TOOLS=OFF
+          - -DENABLE_ASAN=OFF
+          - -DENABLE_NETWORK=OFF
+          - -DENABLE_DEVMODE=OFF
+          - -DBUILD_TESTING=OFF
+          - -DENABLE_LIBCLANG=OFF
+        cleanup:
+          - /bin
+          - /include
+          - /lib/pkgconfig
+          - /share/man
+        sources:
+          - type: git
+            url: https://github.com/pantoniou/libfyaml.git
+            tag: v0.9.6
+            commit: 1ed9bae3b1e5fc57e31a14a2ea12810fdf423473
+      - name: libxmlb
+        buildsystem: meson
+        config-opts:
+          - -Dintrospection=false
+          - -Dgtkdoc=false
+          - -Dtests=false
+          - -Dstemmer=false
+          - -Dcli=false
+        sources:
+          - type: archive
+            url: https://github.com/hughsie/libxmlb/releases/download/0.3.29/libxmlb-0.3.29.tar.xz
+            sha256: 448294be33bfae62f00fa66e506f1cae80237ce71b7ab6530aefa75005eeb08a
       - name: appstream
         buildsystem: meson
         config-opts:
