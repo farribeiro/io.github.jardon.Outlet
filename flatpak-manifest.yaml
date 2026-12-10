@@ -62,6 +62,21 @@ modules:
       - install -Dm644 dist/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 dist/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
     modules:
+      - name: appstream
+        buildsystem: meson
+        config-opts:
+          - -Ddocs=false
+          - -Dapidocs=false
+          - -Dgir=false
+          - -Dcompose=false
+          - -Dtests=false
+          - -Dinstalled_tests=false
+          - -Dbash-completion=false
+        sources:
+          - type: git
+            url: https://github.com/ximion/appstream
+            commit: 4f00c1b4371dcdb419fbf9aa9e9665f2c6c638a6
+            tag: v1.2.3
       - name: flatpak
         buildsystem: meson
         config-opts:
