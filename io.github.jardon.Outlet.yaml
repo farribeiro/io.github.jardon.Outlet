@@ -102,6 +102,10 @@ modules:
           - -Dgir=false
           - -Dcompose=false
           - -Dbash-completion=false
+          - -Dstemming=false
+          - -Dsystemd=false
+          - -Dtools=false
+          - -Dman=false
         sources:
           - type: git
             url: https://github.com/ximion/appstream
