@@ -69,8 +69,6 @@ modules:
           - -Dapidocs=false
           - -Dgir=false
           - -Dcompose=false
-          - -Dtests=false
-          - -Dinstalled_tests=false
           - -Dbash-completion=false
         sources:
           - type: git
